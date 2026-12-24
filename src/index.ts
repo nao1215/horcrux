@@ -84,7 +84,7 @@ export async function autoBindDirectory(directory: string): Promise<BindResult> 
 }
 
 // Version information
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 
 /**
  * Library metadata
