@@ -37,7 +37,8 @@ function mult(a: number, b: number): number {
   if (logA === undefined || logB === undefined) {
     throw new Error(`Invalid values for GF(2^8) multiplication: ${a}, ${b}`);
   }
-  const logSum = (logA + logB) % 255;
+  const sum = logA + logB;
+  const logSum = sum >= 255 ? sum - 255 : sum;
   const result = expTable[logSum];
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   if (result === undefined) {
@@ -106,8 +107,10 @@ export function split(secret: Uint8Array, parts: number, threshold: number): Sha
   // Generate random x-coordinates (1-255, 0 is reserved)
   const xCoords = new Set<number>();
   while (xCoords.size < parts) {
-    const x = (crypto.randomBytes(1)[0] % 255) + 1;
-    xCoords.add(x);
+    const x = crypto.randomBytes(1)[0];
+    if (x !== 0) {
+      xCoords.add(x);
+    }
   }
   const xs = Array.from(xCoords);
 
