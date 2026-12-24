@@ -91,24 +91,9 @@ test('should split file into horcruxes', async () => {
 });
 ```
 
-## Using AI Assistants (LLMs)
+## AI assistants
 
-We encourage the use of AI coding assistants (e.g., GitHub Copilot, Claude, Cursor) for:
-
-- Writing boilerplate code
-- Generating tests
-- Improving documentation
-- Refactoring code
-- Finding bugs
-- Suggesting optimizations
-- Translating documentation
-
-### Guidelines for AI-Assisted Development
-
-1. **Review all generated code before committing**
-2. **Maintain consistency with project standards**
-3. **Test thoroughly**: All code must pass tests and linting (`npm test`, `npm run lint`)
-4. **Use project configuration files**: `.github/copilot-instructions.md`, etc.
+You may use an LLM to write a contribution. Do not add a `Co-authored-by:` trailer or a "Generated with" line for an AI tool. A pull request that has one is closed, because it shows this file was not read.
 
 ## Creating Pull Requests
 
